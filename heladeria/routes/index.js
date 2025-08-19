@@ -6,4 +6,12 @@ router.get('/', function(req, res, next) {
   res.render('index', { title: 'Hector' });
 });
 
+router.post('/',(req,res) => {
+  res.send("POST request recibido")
+});
+
+router.put('/put',(req,res) => {
+  res.send("PUT request recibido en /put")
+});
+
 module.exports = router;
