@@ -5,6 +5,7 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+const {MongoClient} = require('mongodb');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
@@ -29,6 +30,45 @@ app.use('/testing',usersRouter);
 require('dotenv').config();
 //dotenv.config(); // Load environment variables from .env file
 console.log(process.env.NAME_TEST);
+
+/*
+MONGO DB CONNECTION
+
+//const uri = "mongodb+srv://homp89:WUzHk9EpIf0p8pr8@cluster0.rz8edix.mongodb.net/";
+
+//const client = new MongoClient(uri);
+
+
+const uri = "mongodb+srv://homp89:WUzHk9EpIf0p8pr8@cluster0.rz8edix.mongodb.net/";
+ 
+
+const client = new MongoClient(uri);
+
+let conn;
+try {
+    // Connect to the MongoDB cluster
+    conn = await client.connect();
+
+    console.log("Se conecto a MongoDB");
+ 
+} catch (e) {
+    console.error(e);
+} finally {
+    await client.close();
+}
+let db = conn.db("sample_training");
+
+
+main().catch(console.error);
+*/
+
+router.get("/", async (req, res) => {
+  let collection = await db.collection("posts");
+  let results = await collection.find({})
+    .limit(50)
+    .toArray();
+  res.send(results).status(200);
+});
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
